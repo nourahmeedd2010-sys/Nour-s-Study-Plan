@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5C1F31">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="خطتي">
+<link rel="apple-touch-icon" href="IMG_8619.png"><link rel="icon" href="IMG_8619.png">
+<link rel="manifest" href="manifest.json">
+<title>خطتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: simple, calm, Egyptian Arabic, no clutter
+   IDEA: one place for today, the schedule, and the syllabus checklist
+   PICTURE: big checklist rows; red play button for each lesson's explanation
+   COLOUR and TYPE: cream ground, maroon, blush; Cairo
+   LAYOUT: phone app, header + 4-tab bottom bar */
+:root{--bg:#F6F0EC;--card:#fff;--ink:#2A1E23;--mut:#7A6A70;--m:#5C1F31;--blush:#F6E3E8;--line:#EFE3E6;--red:#B3261E;--ok:#2E6B34;--okb:#E3F1E3}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,system-ui,sans-serif}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+header{background:var(--m);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 20px;border-radius:0 0 28px 28px}
+.hin{max-width:532px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.hi{font-size:15px;color:#F2D5DD;font-weight:700}
+h1{font-size:30px;line-height:1.2;margin:2px 0 0;font-weight:900}
+.cd{background:rgba(255,255,255,.14);border-radius:16px;padding:6px 12px;text-align:center;flex:none}
+.cd b{display:block;font-size:22px;line-height:1.1}.cd span{font-size:11px;color:#F2D5DD;font-weight:700}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 0}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
+.ttl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.ttl b{font-size:19px}.ttl span{font-size:13.5px;color:var(--mut);font-weight:700}
+.muted{color:var(--mut);font-size:14px}
+.task{display:flex;align-items:center;gap:12px;padding:12px 2px;border-top:1.5px solid var(--line);cursor:pointer;min-height:60px;user-select:none}
+.task:first-of-type{border-top:0}
+.cb{appearance:none;width:32px;height:32px;border-radius:50%;border:2.5px solid #D2B7C0;flex:none;margin:0;display:grid;place-content:center;background:#fff;cursor:pointer}
+.cb:checked{background:var(--ok);border-color:var(--ok)}
+.cb:checked::after{content:'';width:13px;height:7px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+:focus-visible{outline:3px solid #C9963B;outline-offset:2px}
+.tx{flex:1;line-height:1.35}
+.s{display:inline-block;font-size:12.5px;font-weight:800;border-radius:8px;padding:0 8px;margin-bottom:3px}
+.tx .i{display:block;font-weight:700;font-size:16.5px}
+.act{font-size:12.5px;font-weight:800;color:var(--mut);flex:none}
+.done .i{text-decoration:line-through;color:var(--mut)}
+.from{font-size:12px;font-weight:700;display:block;opacity:.85}
+.debt{background:var(--red);color:#fff;border:0}
+.debt .ttl span{color:#FFDAD6}
+.debt .task{border-color:rgba(255,255,255,.2)}.debt .cb{background:transparent;border-color:#FFDAD6}.debt .cb:checked{background:#fff}.debt .cb:checked::after{border-color:var(--red)}
+.debt .act{color:#FFDAD6}
+.pen{background:rgba(0,0,0,.2);border-radius:14px;padding:9px 12px;font-weight:800;margin:6px 0}
+.good{background:var(--okb);color:var(--ok);font-weight:800;border-radius:22px;padding:14px 16px;margin-bottom:12px}
+.off{background:var(--blush);color:var(--m);border-radius:22px;padding:18px;text-align:center;margin-bottom:12px;font-weight:900;font-size:20px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 0}.bar i{display:block;height:100%;border-radius:9px;background:var(--ok)}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;min-height:50px;padding:0 20px;cursor:pointer}
+.b1{background:var(--m);color:#fff;width:100%}.b2{background:var(--blush);color:var(--m);width:100%;margin-top:10px}.b3{background:transparent;color:var(--red);width:100%;margin-top:8px;border:2px solid #F0C9C5}
+.nav2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.nav2 button{min-height:46px;min-width:46px;padding:0 14px;background:#fff;color:var(--m);border:1.5px solid var(--line)}
+.nav2 b{font-size:16px;text-align:center}
+.seg{display:flex;background:#EADDE2;border-radius:999px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{flex:1;min-height:42px;background:none;color:var(--m);font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px rgba(92,31,49,.12)}
+.tag{font-size:12px;font-weight:800;border-radius:999px;padding:1px 10px;margin-inline-start:6px;display:inline-block}
+.t-today{background:var(--m);color:#fff}.t-lesson{background:var(--blush);color:var(--m)}
+.istoday{border:2.5px solid var(--m)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .h{font-size:11px;color:var(--mut);font-weight:800;text-align:center}
+.cal button{aspect-ratio:1;min-height:0;border-radius:12px;background:#fff;border:1.5px solid var(--line);color:var(--ink);font-size:14px;padding:0;position:relative}
+.cal button.full{background:var(--ok);color:#fff;border-color:var(--ok)}.cal button.part{background:#FFF3D6}.cal button.miss{background:#F8D7D3;color:var(--red)}.cal button.offd{border-style:dashed;color:var(--mut)}.cal button.sel{outline:3px solid var(--m)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--mut);font-weight:700;margin-top:10px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:middle;margin-inline-end:4px}
+.subj{display:flex;align-items:center;gap:14px;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:10px;text-align:start;color:var(--ink);min-height:76px}
+.subj .nm{font-size:18px;font-weight:900}.subj .mt{font-size:13px;color:var(--mut);font-weight:700}
+.subj .num{margin-inline-start:auto;text-align:center;flex:none}.subj .num b{display:block;font-size:20px}.subj .num span{font-size:11px;color:var(--mut);font-weight:700}
+.grp{font-weight:900;color:var(--m);margin:12px 0 2px;font-size:15px}
+.les{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1.5px solid var(--line)}
+.les .ln{flex:1;font-weight:700;font-size:15.5px;line-height:1.4;cursor:pointer}
+.les.dn .ln{color:var(--mut)}
+.les .st{font-size:12px;font-weight:800;display:block;color:var(--mut)}.les.dn .st{color:var(--ok)}
+.vbtn{min-height:44px;width:48px;border-radius:14px;background:#FDECEC;color:#D3271F;flex:none;display:grid;place-content:center;text-decoration:none}
+.vbtn svg{width:22px;height:22px}
+.x{background:none;border:0;color:var(--mut);min-height:40px;width:40px;padding:0;font-size:22px;border-radius:10px;flex:none}
+.addrow{display:flex;gap:8px;margin-top:12px}
+.in{width:100%;font:inherit;font-size:16px;border:1.5px solid #D9C9CF;border-radius:14px;padding:10px 12px;background:#fff;color:var(--ink)}
+.addrow button{flex:none;min-height:48px;background:var(--m);color:#fff}
+label.f{display:block;font-weight:800;margin:12px 0 4px;font-size:15px}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
+.report{background:#FBF7F5;border:1.5px dashed #E2CCD3;border-radius:16px;padding:14px;white-space:pre-wrap;font-size:15px;line-height:1.75;margin:6px 0 10px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:9;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+nav.tabs .in2{max-width:520px;margin:0 auto;background:var(--m);border-radius:30px;display:flex;padding:6px;gap:4px;box-shadow:0 10px 26px rgba(92,31,49,.35);pointer-events:auto}
+nav.tabs button{background:none;min-height:56px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#E9CFD7;font-size:12.5px;padding:0;border-radius:24px;position:relative}
+nav.tabs button svg{width:23px;height:23px}
+nav.tabs button[aria-current=page]{background:#fff;color:var(--m)}
+.dot{position:absolute;top:4px;left:calc(50% - 22px);background:#E0473C;color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-content:center;padding:0 4px}
+.toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 14px;border-radius:14px;font-weight:700;display:flex;gap:12px;align-items:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;white-space:nowrap}
+.toast.on{opacity:1;pointer-events:auto}.toast button{min-height:34px;padding:0 12px;background:#C9963B;color:#fff;border-radius:10px;font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(42,30,35,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 6px;font-size:22px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="hin"><div><div class="hi" id="hi"></div><h1 id="h1"></h1></div><div class="cd" id="cd"></div></div></header>
+<main class="wrap" id="app"></main>
+<nav class="tabs" aria-label="الأقسام"><div class="in2">
+<button data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>النهارده</button>
+<button data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>جدولي</button>
+<button data-tab="cur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>المنهج</button>
+<button data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>أنا</button>
+</div></nav>
+<div class="toast" id="toast" role="status"><span id="tt"></span><button id="undo" hidden>رجوع</button></div>
+<script>
+{
+const PLAN = [{"t": "الأسبوع الأول", "d": "٢ – ٨ ديسمبر", "g": "نخلص الجغرافيا", "days": [{"k": "2026-12-02", "n": "الأربع", "dt": "٢ ديسمبر", "lesson": "حصة إحصاء ١٢", "ts": [{"id": "2026-12-02-0-p", "c": "p", "s": "إحصاء", "i": "حصة ١٢ الضهر", "a": "حضور", "bl": false}]}, {"k": "2026-12-03", "n": "الخميس", "dt": "٣ ديسمبر", "lesson": "بتنزل إنجلش", "ts": [{"id": "2026-12-03-0-p", "c": "p", "s": "إحصاء", "i": "واجب الحصة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-03-1-e", "c": "e", "s": "إنجلش", "i": "المحاضرة الجديدة", "a": "مشاهدة", "bl": false}, {"id": "2026-12-03-2-b", "c": "b", "s": "جغرافيا", "i": "متأخر ١", "a": "مشاهدة", "bl": true}, {"id": "2026-12-03-3-b", "c": "b", "s": "جغرافيا", "i": "متأخر ١", "a": "حل الواجب", "bl": true}]}, {"k": "2026-12-04", "n": "الجمعة", "dt": "٤ ديسمبر", "lesson": "", "ts": [{"id": "2026-12-04-0-e", "c": "e", "s": "إنجلش", "i": "المحاضرة الجديدة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-04-1-a", "c": "a", "s": "عربي", "i": "مراجعة الحصة اللي فاتت", "a": "مراجعة", "bl": false}, {"id": "2026-12-04-2-b", "c": "b", "s": "جغرافيا", "i": "متأخر ٢", "a": "مشاهدة", "bl": true}, {"id": "2026-12-04-3-b", "c": "b", "s": "جغرافيا", "i": "متأخر ٢", "a": "حل الواجب", "bl": true}]}, {"k": "2026-12-05", "n": "السبت", "dt": "٥ ديسمبر", "lesson": "حصة عربي ٢–٥", "ts": [{"id": "2026-12-05-0-a", "c": "a", "s": "عربي", "i": "حصة ٢ لـ ٥", "a": "حضور", "bl": false}]}, {"k": "2026-12-06", "n": "الحد", "dt": "٦ ديسمبر", "lesson": "بتنزل جغرافيا وتاريخ", "ts": [{"id": "2026-12-06-0-b", "c": "b", "s": "جغرافيا", "i": "المحاضرة الجديدة", "a": "مشاهدة", "bl": false}, {"id": "2026-12-06-1-g", "c": "g", "s": "تاريخ", "i": "المحاضرة الجديدة", "a": "مشاهدة", "bl": false}, {"id": "2026-12-06-2-a", "c": "a", "s": "عربي", "i": "واجب الحصة", "a": "حل الواجب", "bl": false}]}, {"k": "2026-12-07", "n": "الاتنين", "dt": "٧ ديسمبر", "lesson": "", "ts": [{"id": "2026-12-07-0-b", "c": "b", "s": "جغرافيا", "i": "المحاضرة الجديدة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-07-1-g", "c": "g", "s": "تاريخ", "i": "المحاضرة الجديدة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-07-2-b", "c": "b", "s": "جغرافيا", "i": "متأخر ٣", "a": "مشاهدة", "bl": true}, {"id": "2026-12-07-3-b", "c": "b", "s": "جغرافيا", "i": "متأخر ٣ — خلصنا", "a": "حل الواجب", "bl": true}]}, {"k": "2026-12-08", "n": "التلات", "dt": "٨ ديسمبر", "off": 1}]}, {"t": "الأسبوع التاني", "d": "٩ – ١٥ ديسمبر", "g": "الإنجلش المتأخر", "days": [{"k": "2026-12-09", "n": "الأربع", "dt": "٩ ديسمبر", "lesson": "حصة إحصاء ١٢", "ts": [{"id": "2026-12-09-0-p", "c": "p", "s": "إحصاء", "i": "حصة ١٢ الضهر", "a": "حضور", "bl": false}, {"id": "2026-12-09-1-e", "c": "e", "s": "إنجلش", "i": "متأخر ١", "a": "مشاهدة", "bl": true}]}, {"k": "2026-12-10", "n": "الخميس", "dt": "١٠ ديسمبر", "lesson": "بتنزل إنجلش", "ts": [{"id": "2026-12-10-0-p", "c": "p", "s": "إحصاء", "i": "واجب الحصة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-10-1-e", "c": "e", "s": "إنجلش", "i": "المحاضرة الجديدة", "a": "مشاهدة", "bl": false}, {"id": "2026-12-10-2-e", "c": "e", "s": "إنجلش", "i": "متأخر ١", "a": "حل الواجب", "bl": true}, {"id": "2026-12-10-3-e", "c": "e", "s": "إنجلش", "i": "متأخر ٢", "a": "مشاهدة", "bl": true}]}, {"k": "2026-12-11", "n": "الجمعة", "dt": "١١ ديسمبر", "lesson": "", "ts": [{"id": "2026-12-11-0-e", "c": "e", "s": "إنجلش", "i": "المحاضرة الجديدة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-11-1-a", "c": "a", "s": "عربي", "i": "مراجعة الحصة اللي فاتت", "a": "مراجعة", "bl": false}, {"id": "2026-12-11-2-e", "c": "e", "s": "إنجلش", "i": "متأخر ٢", "a": "حل الواجب", "bl": true}, {"id": "2026-12-11-3-e", "c": "e", "s": "إنجلش", "i": "متأخر ٣", "a": "مشاهدة", "bl": true}]}, {"k": "2026-12-12", "n": "السبت", "dt": "١٢ ديسمبر", "lesson": "حصة عربي ٢–٥", "ts": [{"id": "2026-12-12-0-a", "c": "a", "s": "عربي", "i": "حصة ٢ لـ ٥", "a": "حضور", "bl": false}]}, {"k": "2026-12-13", "n": "الحد", "dt": "١٣ ديسمبر", "lesson": "بتنزل جغرافيا وتاريخ", "ts": [{"id": "2026-12-13-0-b", "c": "b", "s": "جغرافيا", "i": "المحاضرة الجديدة", "a": "مشاهدة", "bl": false}, {"id": "2026-12-13-1-g", "c": "g", "s": "تاريخ", "i": "المحاضرة الجديدة", "a": "مشاهدة", "bl": false}, {"id": "2026-12-13-2-a", "c": "a", "s": "عربي", "i": "واجب الحصة", "a": "حل الواجب", "bl": false}]}, {"k": "2026-12-14", "n": "الاتنين", "dt": "١٤ ديسمبر", "lesson": "", "ts": [{"id": "2026-12-14-0-b", "c": "b", "s": "جغرافيا", "i": "المحاضرة الجديدة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-14-1-g", "c": "g", "s": "تاريخ", "i": "المحاضرة الجديدة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-14-2-e", "c": "e", "s": "إنجلش", "i": "متأخر ٣", "a": "حل الواجب", "bl": true}, {"id": "2026-12-14-3-e", "c": "e", "s": "إنجلش", "i": "متأخر ٤", "a": "مشاهدة", "bl": true}]}, {"k": "2026-12-15", "n": "التلات", "dt": "١٥ ديسمبر", "off": 1}]}, {"t": "الأسبوع التالت", "d": "١٦ – ٢٢ ديسمبر", "g": "نقفل الإنجلش", "days": [{"k": "2026-12-16", "n": "الأربع", "dt": "١٦ ديسمبر", "lesson": "حصة إحصاء ١٢", "ts": [{"id": "2026-12-16-0-p", "c": "p", "s": "إحصاء", "i": "حصة ١٢ الضهر", "a": "حضور", "bl": false}, {"id": "2026-12-16-1-e", "c": "e", "s": "إنجلش", "i": "متأخر ٤", "a": "حل الواجب", "bl": true}]}, {"k": "2026-12-17", "n": "الخميس", "dt": "١٧ ديسمبر", "lesson": "بتنزل إنجلش", "ts": [{"id": "2026-12-17-0-p", "c": "p", "s": "إحصاء", "i": "واجب الحصة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-17-1-e", "c": "e", "s": "إنجلش", "i": "المحاضرة الجديدة", "a": "مشاهدة", "bl": false}, {"id": "2026-12-17-2-e", "c": "e", "s": "إنجلش", "i": "متأخر ٥", "a": "مشاهدة", "bl": true}, {"id": "2026-12-17-3-e", "c": "e", "s": "إنجلش", "i": "متأخر ٥", "a": "حل الواجب", "bl": true}]}, {"k": "2026-12-18", "n": "الجمعة", "dt": "١٨ ديسمبر", "lesson": "", "ts": [{"id": "2026-12-18-0-e", "c": "e", "s": "إنجلش", "i": "المحاضرة الجديدة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-18-1-a", "c": "a", "s": "عربي", "i": "مراجعة الحصة اللي فاتت", "a": "مراجعة", "bl": false}, {"id": "2026-12-18-2-e", "c": "e", "s": "إنجلش", "i": "متأخر ٦", "a": "مشاهدة", "bl": true}, {"id": "2026-12-18-3-e", "c": "e", "s": "إنجلش", "i": "متأخر ٦", "a": "حل الواجب", "bl": true}]}, {"k": "2026-12-19", "n": "السبت", "dt": "١٩ ديسمبر", "lesson": "حصة عربي ٢–٥", "ts": [{"id": "2026-12-19-0-a", "c": "a", "s": "عربي", "i": "حصة ٢ لـ ٥", "a": "حضور", "bl": false}]}, {"k": "2026-12-20", "n": "الحد", "dt": "٢٠ ديسمبر", "lesson": "بتنزل جغرافيا وتاريخ", "ts": [{"id": "2026-12-20-0-b", "c": "b", "s": "جغرافيا", "i": "المحاضرة الجديدة", "a": "مشاهدة", "bl": false}, {"id": "2026-12-20-1-g", "c": "g", "s": "تاريخ", "i": "المحاضرة الجديدة", "a": "مشاهدة", "bl": false}, {"id": "2026-12-20-2-a", "c": "a", "s": "عربي", "i": "واجب الحصة", "a": "حل الواجب", "bl": false}]}, {"k": "2026-12-21", "n": "الاتنين", "dt": "٢١ ديسمبر", "lesson": "", "ts": [{"id": "2026-12-21-0-b", "c": "b", "s": "جغرافيا", "i": "المحاضرة الجديدة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-21-1-g", "c": "g", "s": "تاريخ", "i": "المحاضرة الجديدة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-21-2-e", "c": "e", "s": "إنجلش", "i": "متأخر ٧", "a": "مشاهدة", "bl": true}, {"id": "2026-12-21-3-e", "c": "e", "s": "إنجلش", "i": "متأخر ٧ — خلصنا", "a": "حل الواجب", "bl": true}]}, {"k": "2026-12-22", "n": "التلات", "dt": "٢٢ ديسمبر", "off": 1}]}, {"t": "الأسبوع الرابع", "d": "٢٣ – ٢٩ ديسمبر", "g": "نلم التاريخ القديم", "days": [{"k": "2026-12-23", "n": "الأربع", "dt": "٢٣ ديسمبر", "lesson": "حصة إحصاء ١٢", "ts": [{"id": "2026-12-23-0-p", "c": "p", "s": "إحصاء", "i": "حصة ١٢ الضهر", "a": "حضور", "bl": false}, {"id": "2026-12-23-1-g", "c": "g", "s": "تاريخ", "i": "الفصل التاني جزء ١", "a": "مراجعة", "bl": true}]}, {"k": "2026-12-24", "n": "الخميس", "dt": "٢٤ ديسمبر", "lesson": "بتنزل إنجلش", "ts": [{"id": "2026-12-24-0-p", "c": "p", "s": "إحصاء", "i": "واجب الحصة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-24-1-e", "c": "e", "s": "إنجلش", "i": "المحاضرة الجديدة", "a": "مشاهدة", "bl": false}, {"id": "2026-12-24-2-g", "c": "g", "s": "تاريخ", "i": "الفصل التاني جزء ٢", "a": "مراجعة", "bl": true}, {"id": "2026-12-24-3-g", "c": "g", "s": "تاريخ", "i": "الفصل التالت جزء ١", "a": "مراجعة", "bl": true}]}, {"k": "2026-12-25", "n": "الجمعة", "dt": "٢٥ ديسمبر", "lesson": "", "ts": [{"id": "2026-12-25-0-e", "c": "e", "s": "إنجلش", "i": "المحاضرة الجديدة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-25-1-a", "c": "a", "s": "عربي", "i": "مراجعة الحصة اللي فاتت", "a": "مراجعة", "bl": false}, {"id": "2026-12-25-2-g", "c": "g", "s": "تاريخ", "i": "الفصل التالت جزء ٢", "a": "مراجعة", "bl": true}, {"id": "2026-12-25-3-g", "c": "g", "s": "تاريخ", "i": "الفصل التالت جزء ٣ — خلصنا", "a": "مراجعة", "bl": true}]}, {"k": "2026-12-26", "n": "السبت", "dt": "٢٦ ديسمبر", "lesson": "حصة عربي ٢–٥", "ts": [{"id": "2026-12-26-0-a", "c": "a", "s": "عربي", "i": "حصة ٢ لـ ٥", "a": "حضور", "bl": false}]}, {"k": "2026-12-27", "n": "الحد", "dt": "٢٧ ديسمبر", "lesson": "بتنزل جغرافيا وتاريخ", "ts": [{"id": "2026-12-27-0-b", "c": "b", "s": "جغرافيا", "i": "المحاضرة الجديدة", "a": "مشاهدة", "bl": false}, {"id": "2026-12-27-1-g", "c": "g", "s": "تاريخ", "i": "المحاضرة الجديدة", "a": "مشاهدة", "bl": false}, {"id": "2026-12-27-2-a", "c": "a", "s": "عربي", "i": "واجب الحصة", "a": "حل الواجب", "bl": false}]}, {"k": "2026-12-28", "n": "الاتنين", "dt": "٢٨ ديسمبر", "lesson": "", "ts": [{"id": "2026-12-28-0-b", "c": "b", "s": "جغرافيا", "i": "المحاضرة الجديدة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-28-1-g", "c": "g", "s": "تاريخ", "i": "المحاضرة الجديدة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-28-2-e", "c": "e", "s": "إنجلش", "i": "امتحان تجريبي", "a": "امتحان", "bl": false}, {"id": "2026-12-28-3-b", "c": "b", "s": "جغرافيا", "i": "امتحان تجريبي", "a": "امتحان", "bl": false}]}, {"k": "2026-12-29", "n": "التلات", "dt": "٢٩ ديسمبر", "off": 1}]}, {"t": "آخر الشهر", "d": "٣٠ – ٣١ ديسمبر", "g": "نقفل ديسمبر وإحنا جاهزين", "days": [{"k": "2026-12-30", "n": "الأربع", "dt": "٣٠ ديسمبر", "lesson": "حصة إحصاء ١٢", "ts": [{"id": "2026-12-30-0-p", "c": "p", "s": "إحصاء", "i": "حصة ١٢ الضهر", "a": "حضور", "bl": false}, {"id": "2026-12-30-1-g", "c": "g", "s": "تاريخ", "i": "امتحان تجريبي", "a": "امتحان", "bl": false}]}, {"k": "2026-12-31", "n": "الخميس", "dt": "٣١ ديسمبر", "lesson": "بتنزل إنجلش", "ts": [{"id": "2026-12-31-0-p", "c": "p", "s": "إحصاء", "i": "واجب الحصة", "a": "حل الواجب", "bl": false}, {"id": "2026-12-31-1-e", "c": "e", "s": "إنجلش", "i": "المحاضرة الجديدة", "a": "مشاهدة", "bl": false}, {"id": "2026-12-31-2-a", "c": "a", "s": "عربي", "i": "امتحان تجريبي", "a": "امتحان", "bl": false}, {"id": "2026-12-31-3-p", "c": "p", "s": "إحصاء", "i": "امتحان تجريبي", "a": "امتحان", "bl": false}]}]}];
+const COL = {p:['#2F5D9A','#E4ECF7'],e:['#A3561A','#FBEBDD'],b:['#3E7A3A','#E6F2E0'],a:['#9A3D6E','#F5E4EE'],g:['#7F600F','#F6EEDA'],x:['#A23535','#F8E1E1'],r:['#5E5157','#EFE9E4']};
+const SUBJ = {a:'عربي',e:'إنجلش',g:'تاريخ',b:'جغرافيا',p:'إحصاء',r:'عام'};
+const FULL = {a:'اللغة العربية',e:'اللغة الإنجليزية',g:'التاريخ',b:'الجغرافيا',p:'الإحصاء'};
+const DEF_TEACH = {g:'محمد طلبه',b:'أحمد زهران',a:'محمد صلاح',p:'مازن الحيوان',e:'عبدالحميد حامد'};
+const CUR = [
+ {k:'g', groups:[
+  ['الفصل ١: الحملة الفرنسية على مصر والشام',['الحملة الفرنسية على مصر والشام وأسبابها','نزول الحملة الفرنسية والمقاومة','جلاء الحملة الفرنسية وأثر الوجود الفرنسي']],
+  ['الفصل ٢: بناء الدولة الحديثة في مصر',['أحوال مصر بعد خروج الحملة وبروز محمد علي','محمد علي وبناء الدولة الحديثة','سياسة محمد علي الخارجية وحروبه','خلفاء محمد علي (عباس وسعيد وإسماعيل)']],
+  ['الفصل ٣: مصر منذ الثورة العرابية حتى الحرب العالمية الأولى',['الأوضاع المالية والسياسية والتدخل الأجنبي','عوامل قيام الثورة العرابية','المذكرة المشتركة الأولى','أحوال مصر تحت الاحتلال البريطاني','الحركة الوطنية في عهد الاحتلال البريطاني','حادثة فاشودة والحركة الوطنية']],
+  ['الفصل ٤: مصر بعد الحرب العالمية الأولى',['ثورة 1919','المفاوضات المصرية البريطانية','معاهدة 1936','ثورة 23 يوليو 1952','نتائج ثورة 23 يوليو']],
+  ['الفصل ٥: التوسع الاستعماري في البلاد العربية قبل الحرب العالمية الأولى',['التوسع الاستعماري في البلاد العربية','استعمار فرنسا للجزائر','استعمار فرنسا لتونس','الحماية الفرنسية على مراكش','استعمار إيطاليا لليبيا']],
+  ['الفصل ٦: البلاد العربية بعد الحرب العالمية الأولى',['الحرب العالمية الأولى ومصير الدولة العثمانية','سوريا ولبنان من الانتداب للاستقلال','العراق من الانتداب للاستقلال']],
+  ['الفصل ٧: مصر وقضايا العالم العربي المعاصر',['حركة القومية العربية','مصر وإنشاء جامعة الدول العربية','القضية الفلسطينية','الحروب العربية الإسرائيلية','حرب أكتوبر 1973']],
+  ['الفصل ٨',['ثورتا 25 يناير و30 يونيو']]]},
+ {k:'b', groups:[
+  ['الدرس التمهيدي',['مدخل لدراسة الجغرافيا السياسية']],
+  ['الوحدة ١: الدولة في الجغرافيا السياسية',['الدولة: تعريفها وأنواعها','المقومات الطبيعية لقوة الدولة','المقومات البشرية لقوة الدولة','النظام السياسي والانتخابي بالدولة']],
+  ['الوحدة ٢: المشكلات السياسية',['الحدود السياسية: مفهومها وأهميتها ووظائفها','أنواع الحدود السياسية','تطور خريطة العالم السياسية ومشكلاتها','مشكلات اقتصادية ذات بعد سياسي','مشكلات اجتماعية ذات بعد سياسي']],
+  ['الوحدة ٣: التكتلات الاقتصادية والأحلاف العسكرية',['التكتلات الاقتصادية','الأحلاف العسكرية']],
+  ['الوحدة ٤: العلاقات الدولية والنظام الدولي الجديد',['ماهية العلاقات الدولية','النظام العالمي الجديد']]]},
+ {k:'a', groups:[
+  ['القراءة',['إرادة التغيير','أبو الريحان البيروني','القدس مدينة عربية إسلامية','العلم في الإسلام','قيم إنسانية']],
+  ['الأدب والنصوص',['مدرسة الإحياء والبعث وجيل التطوير','نص: غربة وحنين (أحمد شوقي)','الاتجاه الوجداني','نص: المساء (خليل مطران)','مدرسة الديوان','نص: في رثاء مي (العقاد)','مدرسة أبولو','نص: أهواك يا وطني (محمود حسن إسماعيل)','مدرسة المهجر','نص: من أنت يا نفسي (ميخائيل نعيمة)','الواقعية والشعر الجديد','نص: النسور (محمد إبراهيم أبو سنة)','المقال: التكافل الاجتماعي في الإسلام (الزيات)','الرواية','القصة القصيرة: الكنيسة نورت (إبراهيم أصلان)','المسرحية']],
+  ['البلاغة',['التجربة الشعرية','الوحدة الفنية']],
+  ['النحو',['الوحدة الأولى: النطق والإملاء','الوحدة التانية: الأبنية','الوحدة التالتة: النواسخ','الوحدة الرابعة: إعراب الاسم','الوحدة الخامسة: إعراب الفعل','الوحدة السادسة: الأدوات','الوحدة السابعة: الممنوع من الصرف']],
+  ['القصة: الأيام (الجزء الأول)',['خيالات الطفولة','ذاكرة الصبي','أسرتي','مرارة الفشل','الشيخ الصغير','سعادة لا تدوم','الاستعداد للأزهر','العلم بين مكانتين','سهام القدر','بشرى صادقة','بين أب وابنته']],
+  ['القصة: الأيام (الجزء التاني)',['من البيت إلى الأزهر','حب الصبي للأزهر','وحدة الصبي في غرفته','الحاج علي وشباب الأزهر','الإمام محمد عبده والأزهر','انتداب الصبي للأزهر','قسوة الوحدة','فرحة الصبي','تغيير حياة الصبي','تمرد الصبي','إقبال الصبي على الأدب']],
+  ['التعبير',['التعبير الوظيفي','التعبير الإبداعي']]]},
+ {k:'p', groups:[
+  ['الوحدة ١: الارتباط والانحدار',['الارتباط','الانحدار']],
+  ['الوحدة ٢: مقاييس متقدمة في الإحصاء',['الساق والأوراق','الربيعات والتمثيل الصندوقي','نصف المدى الربيعي','تقدير الربيعات من الجداول التكرارية']],
+  ['الوحدة ٣: الاحتمال',['حساب الاحتمال','الاحتمال الشرطي','الأحداث المستقلة','المتغير العشوائي المتقطع','التوقع (المتوسط) للمتغير العشوائي المتقطع','التوزيع الهندسي وتوزيع ذات الحدين','دالة كثافة الاحتمال للمتغير العشوائي المتصل','التوزيع الطبيعي']]]},
+ {k:'e', groups:[
+  ['Units',['Unit 1: Inside the World of Care','Unit 2: The Power of Machines','Unit 3: Protect Nature, Protect Future','Unit 4: Marine Life','Unit 5: From Muscles to Mindset',"Unit 6: Let's Hang Out!"]],
+  ['اللي هينزل بعد كده',[]]]}
+];
+/* migrate lesson ids from the older list */
+const OLDCUR = [
+ {k:'g', groups:[['الترم الأول',['الفصل ١: الحملة الفرنسية على مصر والشام','الفصل ٢: بناء الدولة الحديثة في مصر','الفصل ٣: مصر منذ الثورة العرابية حتى الحرب العالمية الأولى','الفصل ٤: مصر بعد الحرب العالمية الأولى']],['الترم التاني',[]]]},
+ {k:'b', groups:[['الترم الأول',['الدرس التمهيدي: مدخل لدراسة الجغرافيا السياسية','الوحدة ١ · الدرس الأول: الدولة وأنواعها','الوحدة ١ · الدرس التاني','الوحدة ١ · الدرس التالت: تطور خريطة العالم السياسية ومشكلاتها']],['الترم التاني',['المشكلات السياسية']]]},
+ {k:'a', groups:[['الأدب',['مدرسة الإحياء والبعث وجيل التطوير']],['النصوص',['غربة وحنين']],['القراءة',['إرادة التغيير']],['القصة',['من قلب الأيام: الجزء الأول']],['النحو',['الوحدة الأولى']],['البلاغة',['البلاغة']],['التعبير',['التعبير']]]},
+ {k:'p', groups:[['الترم الأول',['الارتباط','الانحدار','الساق والأوراق','الربيعات والتمثيل الصندوقي ونصف المدى الربيعي','تقدير الربيعات من الجداول التكرارية']],['الترم التاني',['الاحتمالات','المتغيرات العشوائية','التوزيع الطبيعي']]]},
+ {k:'e', groups:[['الترم الأول',['Unit 1','Unit 2','Unit 3','Unit 4','Unit 5','Unit 6']],['الترم التاني',[]]]}
+];
+const RENAME = {'الوحدة ١ · الدرس الأول: الدولة وأنواعها':'الدولة: تعريفها وأنواعها','الوحدة ١ · الدرس التاني':'المقومات الطبيعية لقوة الدولة','الوحدة ١ · الدرس التالت: تطور خريطة العالم السياسية ومشكلاتها':'تطور خريطة العالم السياسية ومشكلاتها','الدرس التمهيدي: مدخل لدراسة الجغرافيا السياسية':'مدخل لدراسة الجغرافيا السياسية','غربة وحنين':'نص: غربة وحنين (أحمد شوقي)','الوحدة الأولى':'الوحدة الأولى: النطق والإملاء','البلاغة':'التجربة الشعرية','التعبير':'التعبير الوظيفي','الربيعات والتمثيل الصندوقي ونصف المدى الربيعي':['الربيعات والتمثيل الصندوقي','نصف المدى الربيعي'],'Unit 1':'Unit 1: Inside the World of Care','Unit 2':'Unit 2: The Power of Machines','Unit 3':'Unit 3: Protect Nature, Protect Future','Unit 4':'Unit 4: Marine Life','Unit 5':'Unit 5: From Muscles to Mindset','Unit 6':"Unit 6: Let's Hang Out!"};
+const KEY = 'study-plan-v1';
+let st = {done:{}, pen:20, punish:'سوشيال ميديا', name:'نور', custom:[], stage:{}, extra:{}, hidden:{}, exam:'2027-06-19', teach:{...DEF_TEACH}, ldone:null, v4:false};
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) st = Object.assign(st, s); } catch (e) {}
+st.teach = Object.assign({...DEF_TEACH}, st.teach || {});
+if (!st.ldone) { st.ldone = {}; Object.entries(st.stage || {}).forEach(([id, v]) => { if (v >= 2) st.ldone[id] = 1; }); }
+if (!st.v5) {
+ const find = (k, t) => { const out = [], sub = CUR.find(s => s.k === k); sub.groups.forEach((g, gi) => { if (g[0] === t) g[1].forEach((x, i) => out.push(`${k}|${gi}|${i}`)); g[1].forEach((x, i) => { if (x === t) out.push(`${k}|${gi}|${i}`); }); }); return out; };
+ const mapId = id => { const [k, gi, i] = id.split('|'), o = OLDCUR.find(s => s.k === k); if (!o || !o.groups[gi]) return []; if (String(i)[0] === 'x') return [id]; const t = o.groups[gi][1][i]; if (t == null) return []; let r = find(k, t); if (!r.length && RENAME[t]) [].concat(RENAME[t]).forEach(n => { r = r.concat(find(k, n)); }); return r; };
+ const xtra = {}; Object.entries(st.extra || {}).forEach(([key, arr]) => { const k = key.split('|')[0], sub = CUR.find(s => s.k === k); if (!sub) return; const nk = `${k}|${sub.groups.length - 1}`; arr.forEach((t, i) => { (xtra[nk] = xtra[nk] || []).push(t); }); });
+ const xId = id => { const [k, gi, i] = id.split('|'); const t = (st.extra[`${k}|${gi}`] || [])[+i.slice(1)], sub = CUR.find(s => s.k === k); if (t == null || !sub) return []; const nk = `${k}|${sub.groups.length - 1}`; return [`${nk}|x${(xtra[nk] || []).indexOf(t)}`]; };
+ const conv = obj => { const n = {}; Object.keys(obj || {}).forEach(id => { const r = String(id.split('|')[2])[0] === 'x' ? xId(id) : mapId(id); r.forEach(x => { n[x] = 1; }); }); return n; };
+ st.ldone = conv(st.ldone); st.hidden = conv(st.hidden); st.extra = xtra; st.v5 = true; try { localStorage.setItem('study-plan-v1', JSON.stringify(st)); } catch (e) {}
+}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const cnt = n => n === 1 ? 'حاجة واحدة' : n === 2 ? 'حاجتين' : n <= 10 ? ar(n) + ' حاجات' : ar(n) + ' حاجة';
+const DN = ['الحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+const MN = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const kd = k => new Date(k + 'T00:00:00Z'), dk = d => d.toISOString().slice(0, 10);
+const addD = (k, n) => { const d = kd(k); d.setUTCDate(d.getUTCDate() + n); return dk(d); };
+const diffD = (a, b) => Math.round((kd(b) - kd(a)) / 864e5);
+const fmt = k => { const d = kd(k); return `${ar(d.getUTCDate())} ${MN[d.getUTCMonth()]}`; };
+const dname = k => DN[kd(k).getUTCDay()];
+const cairo = () => { const f = new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hour12:false}).formatToParts(new Date()); const g = t => f.find(p => p.type === t).value; return {k:`${g('year')}-${g('month')}-${g('day')}`, h:+g('hour') % 24}; };
+const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+const vidQ = (k, t) => `${st.teach[k] || ''} ${t.replace(/^(الفصل|الوحدة|الدرس|نص)[^:]*:\s*/, '').replace(/[()]/g, '').replace(/ · /g, ' ')} تالتة ثانوي`.trim();
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+/* schedule */
+const START = '2026-12-02';
+const PLANDAYS = {}; PLAN.forEach(w => w.days.forEach(d => { PLANDAYS[d.k] = d; }));
+const LASTPLAN = PLAN[PLAN.length - 1].days.slice(-1)[0].k;
+const RHY = {
+ 3:{lesson:'حصة إحصاء ١٢', ts:[['p','إحصاء','حصة ١٢ الضهر','حضور']]},
+ 4:{lesson:'بتنزل إنجلش', ts:[['p','إحصاء','واجب الحصة','حل الواجب'],['e','إنجلش','المحاضرة الجديدة','مشاهدة']]},
+ 5:{lesson:'', ts:[['e','إنجلش','المحاضرة الجديدة','حل الواجب'],['a','عربي','مراجعة الحصة اللي فاتت','مراجعة']]},
+ 6:{lesson:'حصة عربي ٢–٥', ts:[['a','عربي','حصة ٢ لـ ٥','حضور']]},
+ 0:{lesson:'بتنزل جغرافيا وتاريخ', ts:[['b','جغرافيا','المحاضرة الجديدة','مشاهدة'],['g','تاريخ','المحاضرة الجديدة','مشاهدة'],['a','عربي','واجب الحصة','حل الواجب']]},
+ 1:{lesson:'', ts:[['b','جغرافيا','المحاضرة الجديدة','حل الواجب'],['g','تاريخ','المحاضرة الجديدة','حل الواجب']]},
+ 2:{off:true}
+};
+function getDay(k) {
+ let d;
+ if (PLANDAYS[k]) d = {...PLANDAYS[k], ts:(PLANDAYS[k].ts || []).map(t => ({...t}))};
+ else if (k > LASTPLAN) { const r = RHY[kd(k).getUTCDay()]; d = {k, lesson:r.lesson || '', off:!!r.off, ts:r.off ? [] : r.ts.map((t, i) => ({id:`${k}-g${i}-${t[0]}`, c:t[0], s:t[1], i:t[2], a:t[3]}))}; }
+ else d = {k, ts:[], off:false, lesson:''};
+ d.ts = d.ts.concat(st.custom.filter(c => c.k === k).map(c => ({id:c.id, c:c.c, s:SUBJ[c.c], i:c.t, a:'مهمة', cus:1})));
+ d.n = d.n || dname(k); d.dt = d.dt || fmt(k);
+ return d;
+}
+function calc() {
+ const {k:tk, h} = cairo(), today = getDay(tk), overdue = [];
+ for (let k = START; k < tk; k = addD(k, 1)) { const d = getDay(k); d.ts.forEach(t => { if (!st.done[t.id] && t.a !== 'حضور') overdue.push({...t, dn:d.n, dt:d.dt}); }); }
+ const left = today.ts.filter(t => !st.done[t.id]);
+ const lessonsAll = CUR.flatMap(s => lessons(s).flatMap(g => g.items));
+ return {tk, h, today, overdue, left, exLeft:Math.max(0, diffD(tk, st.exam)), mins:overdue.length * (Number(st.pen) || 0), lDone:lessonsAll.filter(l => st.ldone[l.id]).length, lAll:lessonsAll.length};
+}
+/* syllabus */
+const lid = (s, gi, i) => `${s}|${gi}|${i}`;
+const lessons = sub => sub.groups.map((g, gi) => ({name:g[0], gi, items:g[1].map((t, i) => ({id:lid(sub.k, gi, i), t})).concat((st.extra[`${sub.k}|${gi}`] || []).map((t, i) => ({id:lid(sub.k, gi, 'x' + i), t}))).filter(x => !st.hidden[x.id])}));
+const subCount = sub => { const all = lessons(sub).flatMap(g => g.items); return [all.filter(l => st.ldone[l.id]).length, all.length]; };
+/* views */
+let tab = 'today', planView = 'week', wkOff = 0, calOff = 0, selDay = null, openSub = null;
+const row = (t, from) => { const d = !!st.done[t.id], [fg, bg] = COL[t.c] || COL.r; return `<label class="task${d ? ' done' : ''}"><input class="cb" type="checkbox" data-id="${esc(t.id)}" ${d ? 'checked' : ''} aria-label="${esc(t.s + ' ' + t.i)}"><span class="tx"><span class="s" style="color:${fg};background:${bg}">${esc(t.s)}</span><span class="i">${esc(t.i)}</span>${from ? `<span class="from">من يوم ${esc(t.dn)} ${esc(t.dt)}</span>` : ''}</span><span class="act">${esc(t.a)}</span>${t.cus ? `<button class="x" data-delc="${esc(t.id)}" aria-label="امسحي">×</button>` : ''}</label>`; };
+
+function vToday(c) {
+ let h = '';
+ if (c.overdue.length) h += `<section class="card debt"><div class="ttl"><b>فاتك ${cnt(c.overdue.length)}</b><span>خلصيهم الأول</span></div><div class="pen">ممنوع ${esc(st.punish)} ${ar(c.mins)} دقيقة لحد ما تخلصيهم</div>${c.overdue.map(t => row(t, true)).join('')}</section>`;
+ if (c.today.off && !c.today.ts.length) h += `<div class="off">النهارده إجازة.. ارتاحي</div>`;
+ else h += `<section class="card"><div class="ttl"><b>مهام النهارده</b><span>${ar(c.today.ts.length - c.left.length)} من ${ar(c.today.ts.length)}</span></div><div class="bar" style="margin-bottom:6px"><i style="width:${c.today.ts.length ? (c.today.ts.length - c.left.length) / c.today.ts.length * 100 : 0}%"></i></div>${c.today.ts.map(t => row(t)).join('')}<button class="b2" data-add="${c.tk}">+ ضيفي حاجة للنهارده</button></section>`;
+ if (!c.overdue.length && c.today.ts.length && !c.left.length) h = `<div class="good">برافو! خلصتي كل حاجة النهارده 🎉</div>` + h;
+ const tm = addD(c.tk, 1), td = getDay(tm);
+ h += `<section class="card"><div class="ttl"><b>بكرة</b><span>${esc(td.n)} ${esc(td.dt)}</span></div><p class="muted" style="margin:0">${td.off && !td.ts.length ? 'إجازة' : td.ts.map(t => esc(t.s + ': ' + t.i)).join(' · ')}</p></section>`;
+ return h;
+}
+function dayCard(d, c) {
+ if (d.off && !d.ts.length) return `<div class="off${d.k === c.tk ? ' istoday' : ''}" style="font-size:16px">${esc(d.n)} ${esc(d.dt)} · إجازة</div>`;
+ const dn = d.ts.filter(t => st.done[t.id]).length;
+ return `<section class="card${d.k === c.tk ? ' istoday' : ''}"><div class="ttl"><b>${esc(d.n)} ${esc(d.dt)}${d.k === c.tk ? '<span class="tag t-today">النهارده</span>' : ''}${d.lesson ? `<span class="tag t-lesson">${esc(d.lesson)}</span>` : ''}</b><span>${ar(dn)}/${ar(d.ts.length)}</span></div>${d.ts.map(t => row(t)).join('')}<button class="b2" data-add="${d.k}" style="min-height:42px">+ ضيفي حاجة</button></section>`;
+}
+function vPlan(c) {
+ let h = `<div class="seg" role="group"><button data-pv="week" aria-pressed="${planView === 'week'}">الأسبوع</button><button data-pv="month" aria-pressed="${planView === 'month'}">الشهر</button></div>`;
+ if (planView === 'week') {
+  const ws = addD(c.tk, -((kd(c.tk).getUTCDay() + 4) % 7) + wkOff * 7);
+  const pw = PLAN.find(w => w.days.some(d => d.k === ws));
+  h += `<div class="nav2"><button data-wk="-1" aria-label="الأسبوع اللي قبله">→</button><b>${pw ? esc(pw.t) + '<br>' : ''}<span class="muted">${fmt(ws)} – ${fmt(addD(ws, 6))}</span></b><button data-wk="1" aria-label="الأسبوع اللي بعده">←</button></div>`;
+  if (pw) h += `<p class="muted" style="margin:-4px 4px 10px;text-align:center">الهدف: ${esc(pw.g)}</p>`;
+  h += [...Array(7)].map((_, i) => dayCard(getDay(addD(ws, i)), c)).join('');
+ } else {
+  const base = kd(c.tk); base.setUTCDate(1); base.setUTCMonth(base.getUTCMonth() + calOff);
+  const y = base.getUTCFullYear(), m = base.getUTCMonth(), first = dk(base), nd = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), lead = (base.getUTCDay() + 1) % 7;
+  let cells = ['س','ح','ن','ث','ر','خ','ج'].map(x => `<div class="h">${x}</div>`).join('') + '<div></div>'.repeat(lead);
+  for (let i = 0; i < nd; i++) { const k = addD(first, i), d = getDay(k), ts = d.ts.filter(t => t.a !== 'حضور'), dn = ts.filter(t => st.done[t.id]).length; const cls = d.off && !d.ts.length ? 'offd' : !ts.length ? '' : dn === ts.length ? 'full' : k < c.tk ? 'miss' : dn ? 'part' : ''; cells += `<button class="${cls}${k === selDay ? ' sel' : ''}" data-day="${k}" aria-label="${esc(d.n + ' ' + d.dt)}">${ar(i + 1)}</button>`; }
+  h += `<div class="nav2"><button data-cal="-1" aria-label="الشهر اللي قبله">→</button><b>${MN[m]} ${ar(y)}</b><button data-cal="1" aria-label="الشهر اللي بعده">←</button></div><section class="card"><div class="cal">${cells}</div><div class="legend"><span><i style="background:var(--ok)"></i>خلصتيه</span><span><i style="background:#FFF3D6"></i>نصه</span><span><i style="background:#F8D7D3"></i>فاتك</span><span><i style="border:1.5px dashed #ccc"></i>إجازة</span></div></section>`;
+  if (selDay) h += dayCard(getDay(selDay), c);
+ }
+ return h;
+}
+function vCur(c) {
+ if (openSub) {
+  const sub = CUR.find(s => s.k === openSub), [dn, n] = subCount(sub), col = COL[sub.k][0];
+  let h = `<div class="nav2"><button data-closesub="1">→ رجوع</button><b style="color:${col};font-size:19px">${FULL[sub.k]}</b><span class="muted" style="font-weight:800">${ar(dn)}/${ar(n)}</span></div>`;
+  h += `<section class="card"><p class="muted" style="margin:0">اضغطي على الدائرة لما تخلصي الدرس. والزرار الأحمر ▶ بيفتحلك شرحه من أ. ${esc(st.teach[sub.k])} على يوتيوب.</p><div class="bar"><i style="width:${n ? dn / n * 100 : 0}%"></i></div></section>`;
+  h += `<section class="card">` + lessons(sub).map(g => `<div class="grp">${esc(g.name)}</div>` + g.items.map(l => { const d = !!st.ldone[l.id]; return `<div class="les${d ? ' dn' : ''}"><input class="cb" type="checkbox" data-lid="${esc(l.id)}" ${d ? 'checked' : ''} aria-label="${esc(l.t)}"><span class="ln" data-tog="${esc(l.id)}">${esc(l.t)}<span class="st">${d ? 'خلصته ✓' : 'لسه'}</span></span><a class="vbtn" href="${yt(vidQ(sub.k, l.t))}" target="_blank" rel="noopener" aria-label="شرح ${esc(l.t)}">${PLAY}</a><button class="x" data-hide="${esc(l.id)}" aria-label="امسحي ${esc(l.t)}">×</button></div>`; }).join('') + `<div class="addrow"><input class="in" id="add-${sub.k}-${g.gi}" placeholder="نزل درس جديد؟ اكتبي اسمه" maxlength="70"><button data-addles="${sub.k}|${g.gi}">ضيفي</button></div>`).join('') + `</section>`;
+  return h;
+ }
+ let h = `<section class="card"><div class="ttl"><b>خلصتي ${ar(c.lDone)} من ${ar(c.lAll)} درس</b></div><div class="bar"><i style="width:${c.lAll ? c.lDone / c.lAll * 100 : 0}%"></i></div></section>`;
+ h += CUR.map(s => { const [dn, n] = subCount(s); return `<button class="subj" data-opensub="${s.k}"><span style="width:12px;height:44px;border-radius:6px;background:${COL[s.k][0]};flex:none"></span><span><div class="nm">${FULL[s.k]}</div><div class="mt">أ. ${esc(st.teach[s.k])}</div></span><span class="num"><b style="color:${COL[s.k][0]}">${ar(dn)}/${ar(n)}</b><span>خلصتيه</span></span></button>`; }).join('');
+ return h;
+}
+function reportText(c) {
+ const L = [`تقرير ${st.name} · ${c.today.n} ${c.today.dt}`];
+ L.push(c.today.ts.length ? `النهارده: خلصت ${ar(c.today.ts.length - c.left.length)} من ${ar(c.today.ts.length)}` : 'النهارده: إجازة');
+ L.push(c.overdue.length ? `فاتني: ${cnt(c.overdue.length)} (عقابي ${ar(c.mins)} دقيقة من غير ${st.punish})` : 'مفيش حاجة فاتتني');
+ L.push(`المنهج: خلصت ${ar(c.lDone)} من ${ar(c.lAll)} درس`);
+ return L.join('\n');
+}
+let resetArm = false;
+function vMe(c) {
+ return `<section class="card"><div class="ttl"><b>التقرير</b><span>ابعتيه لحد يحاسبك</span></div><div class="report">${esc(reportText(c))}</div><button class="b1" id="share">ابعتي التقرير</button></section>
+<section class="card"><div class="ttl"><b>بياناتي</b></div>
+<label class="f" for="nm">اسمي</label><input class="in" id="nm" value="${esc(st.name)}" maxlength="20">
+<label class="f" for="pun">العقاب لو فاتني حاجة: ممنوع إيه؟</label><input class="in" id="pun" value="${esc(st.punish)}" maxlength="40">
+<label class="f" for="pen">كام دقيقة لكل حاجة فاتت؟</label><input class="in" id="pen" type="number" inputmode="numeric" min="0" max="120" value="${esc(st.pen)}">
+<label class="f" for="ex">أول يوم امتحانات</label><input class="in" id="ex" type="date" value="${esc(st.exam)}"><p class="hint">تقريبي، غيريه لما الجدول ينزل.</p></section>
+<section class="card"><div class="ttl"><b>مدرسيني</b><span>للينكات الشرح</span></div>${CUR.map(s => `<label class="f" for="t-${s.k}">${FULL[s.k]}</label><input class="in" id="t-${s.k}" data-teach="${s.k}" value="${esc(st.teach[s.k])}" maxlength="40">`).join('')}</section>
+<button class="b3" id="reset">${resetArm ? 'متأكدة؟ اضغطي تاني عشان تمسحي كل العلامات' : 'امسحي كل العلامات'}</button>`;
+}
+function render() {
+ const c = calc();
+ document.getElementById('hi').textContent = `${c.h < 12 ? 'صباح الخير' : 'مساء الخير'} يا ${st.name}`;
+ document.getElementById('h1').textContent = {today:'النهارده', plan:'جدولي', cur:'المنهج', me:'أنا'}[tab];
+ document.getElementById('cd').innerHTML = `<b>${ar(c.exLeft)}</b><span>يوم على الامتحانات</span>`;
+ document.getElementById('app').innerHTML = ({today:vToday, plan:vPlan, cur:vCur, me:vMe}[tab])(c);
+ document.querySelectorAll('nav.tabs button').forEach(b => { if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); const o = b.querySelector('.dot'); if (o) o.remove(); if (b.dataset.tab === 'today' && c.overdue.length) b.insertAdjacentHTML('beforeend', `<span class="dot">${ar(c.overdue.length)}</span>`); });
+ if (!st.v4 && !document.querySelector('.ov')) sheet(`<h2>أهلًا يا ${esc(st.name)}</h2><p style="margin:0 0 12px">بقى سهل: <b>النهارده</b> مهامك، و<b>جدولي</b> جدولك زي ما هو، و<b>المنهج</b> تعلّمي فيه على اللي خلصتيه وتفتحي شرح أي درس.</p><button class="b1" data-firstcur="1">علّمي اللي خلصتيه في المنهج</button><button class="b2" data-closeov="1">بعدين</button>`);
+}
+function sheet(html) { closeSheet(); document.body.insertAdjacentHTML('beforeend', `<div class="ov" role="dialog" aria-modal="true"><div class="sheet">${html}</div></div>`); }
+function closeSheet() { const o = document.querySelector('.ov'); if (o) o.remove(); }
+let tId, last = null;
+function toast(t, undo) { const el = document.getElementById('toast'); document.getElementById('tt').textContent = t; document.getElementById('undo').hidden = !undo; el.classList.add('on'); clearTimeout(tId); tId = setTimeout(() => el.classList.remove('on'), 2800); }
+function setL(id, v) { if (v) st.ldone[id] = 1; else delete st.ldone[id]; save(); render(); toast(v ? 'برافو! درس خلص' : 'رجعته «لسه»'); }
+document.addEventListener('change', e => {
+ const t = e.target;
+ if (t.dataset.id) { if (t.checked) st.done[t.dataset.id] = Date.now(); else delete st.done[t.dataset.id]; last = {id:t.dataset.id, was:!t.checked}; save(); render(); toast(t.checked ? 'برافو.. واحدة أقل' : 'اتشالت العلامة', true); return; }
+ if (t.dataset.lid) { setL(t.dataset.lid, t.checked); return; }
+ if (t.dataset.teach) { st.teach[t.dataset.teach] = t.value.trim() || DEF_TEACH[t.dataset.teach]; save(); return; }
+ if (t.id === 'nm') { st.name = t.value.trim() || 'نور'; save(); render(); }
+ if (t.id === 'pun') { st.punish = t.value.trim() || 'سوشيال ميديا'; save(); render(); }
+ if (t.id === 'pen') { st.pen = Math.max(0, Math.min(120, Number(t.value) || 0)); save(); render(); }
+ if (t.id === 'ex' && t.value) { st.exam = t.value; save(); render(); }
+});
+document.addEventListener('click', async e => {
+ const el = e.target.closest('button,[data-tog]'); if (!el) return;
+ const D = el.dataset;
+ if (D.tab) { tab = D.tab; openSub = null; resetArm = false; render(); scrollTo(0, 0); return; }
+ if (D.firstcur) { st.v4 = true; save(); closeSheet(); tab = 'cur'; render(); return; }
+ if (D.closeov) { st.v4 = true; save(); closeSheet(); return; }
+ if (el.id === 'undo' && last && last.hide) { delete st.hidden[last.hide]; last = null; save(); render(); document.getElementById('toast').classList.remove('on'); return; }
+ if (el.id === 'undo' && last) { if (last.was) st.done[last.id] = Date.now(); else delete st.done[last.id]; last = null; save(); render(); document.getElementById('toast').classList.remove('on'); return; }
+ if (D.tog) { setL(D.tog, !st.ldone[D.tog]); return; }
+ if (D.pv) { planView = D.pv; render(); return; }
+ if (D.wk) { wkOff += +D.wk; render(); return; }
+ if (D.cal) { calOff += +D.cal; selDay = null; render(); return; }
+ if (D.day) { selDay = D.day; render(); return; }
+ if (D.opensub) { openSub = D.opensub; render(); scrollTo(0, 0); return; }
+ if (D.closesub) { openSub = null; render(); return; }
+ if (D.hide) { const L = lessons(CUR.find(s => s.k === D.hide.split('|')[0])).flatMap(g => g.items).find(x => x.id === D.hide); st.hidden[D.hide] = 1; last = {hide:D.hide}; save(); render(); toast('اتشال ' + (L ? '«' + L.t.slice(0, 20) + '»' : ''), true); return; }
+ if (D.addles) { const [s, gi] = D.addles.split('|'), v = document.getElementById(`add-${s}-${gi}`).value.trim(); if (!v) { toast('اكتبي اسم الدرس'); return; } (st.extra[D.addles] = st.extra[D.addles] || []).push(v); save(); render(); toast('اتضاف'); return; }
+ if (D.add) { sheet(`<h2>حاجة جديدة · ${esc(dname(D.add))} ${fmt(D.add)}</h2><label class="f" for="nc">المادة</label><select class="in" id="nc">${['g','b','a','p','e','r'].map(k => `<option value="${k}">${FULL[k] || 'عام'}</option>`).join('')}</select><label class="f" for="nt">هتعملي إيه؟</label><input class="in" id="nt" maxlength="60" placeholder="مثلًا: حل ١٠ مسائل"><button class="b1" style="margin-top:14px" data-savetask="${D.add}">ضيفي</button><button class="b2" data-closeov="2">إلغاء</button>`); return; }
+ if (D.closeov === '2') { closeSheet(); return; }
+ if (D.savetask) { const t = document.getElementById('nt').value.trim(); if (!t) { toast('اكتبي الحاجة الأول'); return; } st.custom.push({id:'c' + Date.now(), k:D.savetask, c:document.getElementById('nc').value, t}); save(); closeSheet(); render(); toast('اتضافت'); return; }
+ if (D.delc) { e.preventDefault(); st.custom = st.custom.filter(x => x.id !== D.delc); delete st.done[D.delc]; save(); render(); return; }
+ if (el.id === 'share') { const txt = reportText(calc()); if (navigator.share) { try { await navigator.share({text:txt}); return; } catch (err) { if (err && err.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(txt); toast('اتنسخ.. الصقيه في الشات'); } catch (err) { toast('صوري الشاشة وابعتيها'); } return; }
+ if (el.id === 'reset') { if (!resetArm) { resetArm = true; render(); return; } st.done = {}; st.ldone = {}; st.custom = []; resetArm = false; save(); render(); toast('اتمسح'); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id && e.target.id.startsWith('add-')) { const b = e.target.parentElement.querySelector('[data-addles]'); b && b.click(); } if (e.key === 'Escape') closeSheet(); });
+if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.endsWith('github.io')) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
+render();
+setInterval(() => { if (!document.querySelector('input:focus,select:focus') && !document.querySelector('.ov')) render(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('.ov') && !document.querySelector('input:focus')) render(); });
+}
+</script>
+</body>
+</html>
